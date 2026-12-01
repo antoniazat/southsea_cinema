@@ -31,7 +31,7 @@ flutter pub get
 flutter devices
 ```
 
-3. Run the app using the emulator's device ID:
+1. Run the app using the emulator's device ID:
 
 ```sh
 flutter run -d <emulator-id>
