@@ -38,7 +38,7 @@ void main() {
     await tester.enterText(
         emailField, 'gerald.vernon-jackson@portsmouthcc.gov.uk');
 
-    final Finder switchFinder = find.byType(Switch);
+    final Finder switchFinder = find.byType(Switch).first;
     expect(tester.widget<Switch>(switchFinder).value, isFalse);
     await tester.tap(switchFinder);
     await tester.pump();
@@ -68,7 +68,8 @@ void main() {
       find.text('gerald.vernon-jackson@portsmouthcc.gov.uk'),
       findsOneWidget,
     );
-    final Switch reopenedSwitch = tester.widget<Switch>(find.byType(Switch));
+    final Switch reopenedSwitch =
+        tester.widget<Switch>(find.byType(Switch).first);
     expect(reopenedSwitch.value, isTrue);
   });
 
@@ -89,7 +90,8 @@ void main() {
     expect(find.text('Abdul Kadir'), findsOneWidget);
     expect(find.text('Portsmouth Guildhall, PO1 2AJ'), findsOneWidget);
     expect(find.text('abdul.kadir@portsmouthcc.gov.uk'), findsOneWidget);
-    final Switch switchWidget = tester.widget<Switch>(find.byType(Switch));
+    final Switch switchWidget =
+        tester.widget<Switch>(find.byType(Switch).first);
     expect(switchWidget.value, isTrue);
   });
 }
