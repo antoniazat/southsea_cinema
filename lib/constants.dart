@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+const String prefThemeMode = 'theme_mode';
+final ValueNotifier<ThemeMode> themeModeNotifier =
+    ValueNotifier<ThemeMode>(ThemeMode.dark);
+
 const String appTitle = 'Southsea Cinema & Arts Centre';
 
 const Color cinemaBrand = Color(0xFF55BEDE);

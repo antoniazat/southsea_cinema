@@ -24,6 +24,7 @@ class _SettingsViewState extends State<SettingsView> {
   late TextEditingController _addressController;
   late TextEditingController _emailController;
   bool _receiveNewsletter = false;
+  bool _darkMode = true;
   String _confirmationMessage = '';
 
   @override
@@ -78,6 +79,7 @@ class _SettingsViewState extends State<SettingsView> {
       _addressController.text = address;
       _emailController.text = email;
       _receiveNewsletter = newsletter;
+      _darkMode = themeModeNotifier.value == ThemeMode.dark;
     });
   }
 
@@ -164,6 +166,28 @@ class _SettingsViewState extends State<SettingsView> {
                       setState(() {
                         _receiveNewsletter = value;
                       });
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(child: Text('Dark mode')),
+                  Switch(
+                    value: _darkMode,
+                    onChanged: (bool value) async {
+                      setState(() {
+                        _darkMode = value;
+                      });
+                      themeModeNotifier.value =
+                          value ? ThemeMode.dark : ThemeMode.light;
+                      final SharedPreferencesAsync prefs =
+                          SharedPreferencesAsync();
+                      await prefs.setString(
+                        prefThemeMode,
+                        value ? 'dark' : 'light',
+                      );
                     },
                   ),
                 ],
