@@ -113,6 +113,20 @@ class _BookingWidgetState extends State<BookingWidget> {
           ],
         ),
         const SizedBox(height: 24),
+        Row(
+          children: [
+            Text(
+              'Current order subtotal for ${widget.movie.title}:',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              '£$widget.movie.pricing * _ticketQuantity',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
           child: PrimaryButton(
