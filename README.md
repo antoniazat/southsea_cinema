@@ -63,8 +63,8 @@ southsea_cinema/
 
 ## Booking screenshot
 
-![Booking screenshot](images/booking_screenshot.png)
+![Booking screenshot](images/Booking%20Screenshot.png)
 
 ## Basket screenshot
 
-![Basket screenshot](images/basket_screenshot.png)
+![Basket screenshot](images/Basket%20Screenshot.png)
