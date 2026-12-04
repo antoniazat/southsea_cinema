@@ -21,36 +21,33 @@ class MovieListing extends StatelessWidget {
         actions: const [BookingsButton(), BasketButton()],
       ),
       drawer: const NavDrawer(),
-      body: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Image.asset(
-                movie.posterImagePath,
-                height: 240,
-                fit: BoxFit.contain,
-              ),
-              const SizedBox(height: 20),
-              Text(
-                '${movie.title} (${movie.ageRating})',
-                style: const TextStyle(fontSize: 25),
-              ),
-              const SizedBox(height: 12),
-              Text('${movie.duration}  |  ${movie.formattedPrice} per ticket'),
-              const SizedBox(height: 20),
-              Text(movie.synopsis),
-              const SizedBox(height: 32),
-              const Text(
-                'Select quantities (up to 5 people in total)',
-                style: TextStyle(fontSize: 15),
-              ),
-              const SizedBox(height: 16),
-              BookingWidget(movie: movie),
-            ],
-          ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.asset(
+              movie.posterImagePath,
+              height: 240,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              '${movie.title} (${movie.ageRating})',
+              style: const TextStyle(fontSize: 25),
+            ),
+            const SizedBox(height: 12),
+            Text('${movie.duration}  |  ${movie.formattedPrice} per ticket'),
+            const SizedBox(height: 20),
+            Text(movie.synopsis),
+            const SizedBox(height: 32),
+            const Text(
+              'Select quantities (up to 5 people in total)',
+              style: TextStyle(fontSize: 15),
+            ),
+            const SizedBox(height: 16),
+            BookingWidget(movie: movie),
+          ],
         ),
       ),
     );
@@ -115,13 +112,15 @@ class _BookingWidgetState extends State<BookingWidget> {
         const SizedBox(height: 24),
         Row(
           children: [
-            Text(
-              'Current order subtotal for ${widget.movie.title}:',
-              style: const TextStyle(fontWeight: FontWeight.bold),
+            Expanded(
+              child: Text(
+                'Current order subtotal for ${widget.movie.title}:',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(width: 8),
             Text(
-              '£$widget.movie.pricing * _ticketQuantity',
+              '£${(widget.movie.pricing * _ticketQuantity).toStringAsFixed(2)}',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ],
