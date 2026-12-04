@@ -32,7 +32,7 @@ class _BookingsViewState extends State<BookingsView> {
           padding: EdgeInsets.symmetric(vertical: 32.0),
           child: Text(
             'No orders yet',
-            style: TextStyle(fontSize: 16, color: Colors.grey),
+            style: TextStyle(fontSize: 16),
           ),
         ),
       );
@@ -105,7 +105,7 @@ class _BookingsViewState extends State<BookingsView> {
             const SizedBox(height: 4),
             Text(
               order.date,
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
+              style: const TextStyle(fontSize: 12),
             ),
           ],
         ),

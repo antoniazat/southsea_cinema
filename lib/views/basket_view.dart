@@ -40,7 +40,7 @@ class _BasketViewState extends State<BasketView> {
       padding: EdgeInsets.symmetric(vertical: 32.0),
       child: Text(
         'Your basket is empty',
-        style: TextStyle(fontSize: 16, color: Colors.grey),
+        style: TextStyle(fontSize: 16),
       ),
     ));
   }
@@ -114,7 +114,7 @@ class _BasketViewState extends State<BasketView> {
     if (emphasise) {
       style = const TextStyle(fontWeight: FontWeight.bold, fontSize: 16);
     } else {
-      style = const TextStyle(color: cinemaSurface);
+      style = TextStyle(color: Theme.of(context).colorScheme.onSurface);
     }
 
     return Padding(

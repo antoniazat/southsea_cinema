@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/widgets/primary_button.dart';
@@ -48,21 +47,12 @@ class MovieCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18.0,
                           fontWeight: FontWeight.bold,
-                          color: cinemaFontWhite,
                         ),
                       ),
                       const SizedBox(height: 8.0),
-                      Text(
-                        movie.synopsis,
-                        style: const TextStyle(
-                            color: Color.fromARGB(255, 255, 255, 255)),
-                      ),
+                      Text(movie.synopsis),
                       const SizedBox(height: 8.0),
-                      Text(
-                        '${movie.ageRating}  |  ${movie.duration}',
-                        style: TextStyle(
-                            color: Color.fromARGB(255, 255, 255, 255)),
-                      ),
+                      Text('${movie.ageRating}  |  ${movie.duration}'),
                     ],
                   ),
                 )
@@ -75,9 +65,9 @@ class MovieCard extends StatelessWidget {
                 Text(
                   '£${movie.pricing.toStringAsFixed(2)}',
                   style: const TextStyle(
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 255, 255, 255)),
+                    fontSize: 16.0,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 PrimaryButton(
                   label: 'Add to Order',

@@ -61,6 +61,36 @@ void main() {
       expect(find.text('£8.99'), findsOneWidget);
     });
 
+    testWidgets('Movie card text follows the selected theme',
+        (WidgetTester tester) async {
+      SharedPreferencesAsyncPlatform.instance =
+          InMemorySharedPreferencesAsync.withData(<String, Object>{
+        prefThemeMode: 'light',
+      });
+
+      void expectThemeAwareColor(Finder finder) {
+        final BuildContext textContext = tester.element(finder);
+        final Text text = tester.widget<Text>(finder);
+        expect(text.style?.color, isNull);
+        expect(
+          DefaultTextStyle.of(textContext).style.color,
+          Theme.of(textContext).colorScheme.onSurface,
+        );
+      }
+
+      await tester.pumpWidget(const SouthseaCinemaApp());
+      await tester.pumpAndSettle();
+
+      expectThemeAwareColor(find.text('Wildwood'));
+      expectThemeAwareColor(find.text(appTitle));
+
+      themeModeNotifier.value = ThemeMode.dark;
+      await tester.pumpAndSettle();
+
+      expectThemeAwareColor(find.text('Wildwood'));
+      expectThemeAwareColor(find.text(appTitle));
+    });
+
     testWidgets('Tapping Order navigates to Movie Page with selected movie',
         (WidgetTester tester) async {
       CartRepository.instance.clear();

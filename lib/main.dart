@@ -72,41 +72,50 @@ class _SouthseaCinemaAppState extends State<SouthseaCinemaApp> {
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme lightColorScheme = ThemeData.light().colorScheme.copyWith(
+          primary: cinemaBrandDark,
+          secondary: cinemaBrand,
+          surface: Colors.white,
+        );
+    final ColorScheme darkColorScheme = ThemeData.dark().colorScheme.copyWith(
+          primary: cinemaBrand,
+          secondary: cinemaBrandDark,
+          surface: cinemaSurface,
+        );
+
     final ThemeData lightTheme = ThemeData.light().copyWith(
       scaffoldBackgroundColor: const Color(0xFFF6F8FA),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.white,
         foregroundColor: cinemaBrandDark,
-        iconTheme: IconThemeData(color: cinemaBrandDark),
-        titleTextStyle: TextStyle(
-          color: Color(0xFF1B1E28),
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-        ),
+        iconTheme: const IconThemeData(color: cinemaBrandDark),
+        titleTextStyle:
+            cinemaHeaderStyle.copyWith(color: lightColorScheme.onSurface),
         elevation: 0,
         surfaceTintColor: Colors.transparent,
       ),
+      textTheme: ThemeData.light().textTheme.apply(
+            bodyColor: lightColorScheme.onSurface,
+            displayColor: lightColorScheme.onSurface,
+          ),
       cardColor: Colors.white,
-      colorScheme: ThemeData.light().colorScheme.copyWith(
-        primary: cinemaBrandDark,
-        secondary: cinemaBrand,
-        surface: Colors.white,
-      ),
+      colorScheme: lightColorScheme,
     );
 
     final ThemeData darkTheme = ThemeData.dark().copyWith(
       scaffoldBackgroundColor: cinemaBackground,
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: cinemaBackground,
-        iconTheme: IconThemeData(color: cinemaBrand),
-        titleTextStyle: cinemaHeaderStyle,
+        iconTheme: const IconThemeData(color: cinemaBrand),
+        titleTextStyle:
+            cinemaHeaderStyle.copyWith(color: darkColorScheme.onSurface),
         elevation: 0,
       ),
-      colorScheme: ThemeData.dark().colorScheme.copyWith(
-        primary: cinemaBrand,
-        secondary: cinemaBrandDark,
-        surface: cinemaSurface,
-      ),
+      textTheme: ThemeData.dark().textTheme.apply(
+            bodyColor: darkColorScheme.onSurface,
+            displayColor: darkColorScheme.onSurface,
+          ),
+      colorScheme: darkColorScheme,
     );
 
     return ValueListenableBuilder<ThemeMode>(
